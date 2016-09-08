@@ -8,6 +8,6 @@ This module provides classes that produce observable object instances.An observ
 ### ObservableArray.prototype.includes(item)Returns true if item is an alement of the observable array.
 ### ObservableArray.prototype.indexOf(item)Returns the index of the item or -1 if not present.
 ### IterabilityThe observable arry is iterable:    ```jsvar oarr = new ObservableArray([1,2,3])for (let item of oarr) console.log(item)    // -> logs: 1 2 3```
-# function Observable(obj)This is an utility function. It will return:    * an [ObservableObject][] if obj is a plain object,* an [ObservableArray][] if obj is a plain array,* `obj` if it is already an instance of [ObservableObject][]
+# function Observable(obj)This is an utility function. It will return:    * an [ObservableObject][] if obj is a plain object,* an [ObservableArray][] if obj is a plain array,* `obj` if it is already an instance of [ObservableObject][]  
 # class SubscriptionThe class subscription accepts an [ObservableObject][] instance and a callback.  It will register the callback for change notificactions.    ```jsvar subscrption = new Subscription(observableObject, function (change) {...})```
 ### Subscription.prototype.cancel()It will cancel the subscription. Once this method is called, the callbackwill not receive change notifications anymore.
