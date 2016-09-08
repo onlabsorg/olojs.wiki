@@ -1,17 +1,19 @@
-# Module `olojs.deep`
 This module provides classes and function for deep manipulation of
 objects and arrays.
 
 
 ## class Path
 A Path object represents a sequence of object keys (same concept of direcory path).
-It is implemented as an array of names and numbers.
+It is implemented as an array of names and numbers.  
+  
     ['path',3,'to','target']
-The Path constructor accepts a variable number of arguments. Each of them can be:
-    * a path represented as a string (e.g. `"a[3].b.c"`)
-    * a path represented as an array (e.g. `['a',3,'b','c']`)
-    * another Path object  
-Example:
+  
+The Path constructor accepts a variable number of arguments. Each of them can be:  
+* a path represented as a string (e.g. `"a[3].b.c"`)
+* a path represented as an array (e.g. `['a',3,'b','c']`)
+* another Path object  
+  
+Example:  
 
 ```js
 new Path('a', 'b', 'c')                 // -> ['a','b','c']
