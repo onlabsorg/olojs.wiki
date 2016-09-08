@@ -147,5 +147,5 @@ If oldObj has the symbol `deep.$diff`, `diff()` will return `oldObj[deep.$diff](
 Applies to `dest` the minimum number of changes required to make it deeply equal `orig`.  
 After running this function successfully: `equal(dest,orig)` will return true.  
   
-Returns the array of applied [changes][Change].
+Returns the array of the applied [Change][] objects.
 
