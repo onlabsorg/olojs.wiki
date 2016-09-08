@@ -2,7 +2,7 @@ This module provides classes and function for deep manipulation of
 objects and arrays.
 
 
-## class Path
+# class Path
 A Path object represents a sequence of object keys (same concept of direcory path).
 It is implemented as an array of names and numbers.  
   
@@ -50,7 +50,7 @@ String(Path('a','b','c'))       // -> "a.b.c"
 String(Path('a','b',1,'c'))     // -> "a.b[1].c"
 ```
 
-## function equal(obj1, obj2)
+# function equal(obj1, obj2)
 Compares the two objects and returns true if they are deeply equal.
 If obj1 has the symbol `deep.$equal`, `equal(obj1, obj2)` will return 
 `obj1[deep.$equal](obj2)`.  
@@ -70,7 +70,7 @@ equal("abc", "abc")     // -> true
 equal("abc", "def")     // -> false
 ``` 
 
-## function copy(obj)
+# function copy(obj)
 Creates and returns a deep copy of the given object.  
   
 If `obj` has the symbol `deep.$copy`, `copy()` will return `obj[deep.$copy]()`.  
@@ -84,7 +84,7 @@ equal(obj1, obj2)           // -> true
 obj1 === obj2               // -> false
 ```
 
-## class Change 
+# class Change 
   
     var change = new Change(path, oldValue, newValue)  
   
@@ -125,7 +125,7 @@ var obj = {a:1, b:2, c:[3,4,5]};
 (new Change(['c','1'],4,40)).apply(obj)         // fails because '1' means object key, not array index
 ```
 
-@method Change.prototype.SubChange(path)
+### Change.prototype.SubChange(path)
 Generates a new equivalent change object that applies to a subpath.  
 For example: `change` applied to `obj` produces the same resuts as `change.SubChange("a.b")`
 applied to `obj.a.b`.  
@@ -137,13 +137,13 @@ var change = new Change('a.b.c', 1, 10);
 var subChange = change.SubChange('a.b');    // -> new Change('c', 1, 10)
 ```
 
-## function diff(oldObj, newObj)
+# function diff(oldObj, newObj)
 Compares oldObj and newObj and returns the array of [Change][] objects that need to be
 applied to oldObj to make it deeply equal to newObj.  
   
 If oldObj has the symbol `deep.$diff`, `diff()` will return `oldObj[deep.$diff](newObj)`.
 
-## function assign(dest, orig)
+# function assign(dest, orig)
 Applies to `dest` the minimum number of changes required to make it deeply equal `orig`.  
 After running this function successfully: `equal(dest,orig)` will return true.  
   
