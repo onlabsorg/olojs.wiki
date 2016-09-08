@@ -149,3 +149,19 @@ After running this function successfully: `equal(dest,orig)` will return true.
   
 Returns the array of the applied [Change][] objects.
 
+[Path]: #class-path  
+[Change]: #class-change  
+[equal]: #function-equalobj1-obj2  
+[copy]: #function-copyobj  
+[diff]: #function-diffoldobj-newobj  
+[assign]: #function-assigndest-orig  
+  
+[olojs.observable]: ./docs/observable.md  
+[ObservableObject]: ./docs/observable.md#class-observableobject  
+[ObservableArray]: ./docs/observable.md#class-observablearray  
+[Observable]: ./docs/observable.md#function-observableobj  
+[Subscription]: ./docs/observable.md#class-subscription  
+  
+[olojs.remote]: ./docs/remote.md  
+[Hub]: ./docs/remote.md#class-hub  
+
