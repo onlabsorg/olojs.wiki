@@ -1,5 +1,15 @@
 * [Home](https://github.com/onlabsorg/olojs/wiki)
 
 **API**
-* [olojs.deep module](./olojs.deep)
-* [olojs.observable module](./olojs.observable)
+* [olojs.deep](./olojs.deep)
+* [olojs.deep.Path](./olojs.deep#class-path)
+* [olojs.deep.Change](./olojs.deep#class-change)
+* [olojs.deep.equal](./olojs.deep#function-equalobj1-obj2)
+* [olojs.deep.copy](./olojs.deep#function-copyobj)
+* [olojs.deep.diff](./olojs.deep#function-diffoldobj-newobj)
+* [olojs.deep.assign](./olojs.deep#function-assigndest-orig)
+* [olojs.observable](./olojs.observable)
+* [olojs.observable.ObservableObject](./olojs.observable#class-observableobject)  
+* [olojs.observable.ObservableArray](./olojs.observable#class-observablearray)
+* [olojs.observable.Observable](./olojs.observable#function-observableobj)  
+* [olojs.observable.Subscription](./olojs.observable#class-subscription)

@@ -1,7 +1,7 @@
 This module provides classes and function for deep manipulation of
 objects and arrays.
 
-
+  
 # class Path
 A Path object represents a sequence of object keys (same concept of direcory path).
 It is implemented as an array of names and numbers.  
@@ -21,11 +21,11 @@ new Path('a.b', 'c.d.e')                // -> ['a','b','c','d','e']
 new Path('a', 'b.c.d', ['e','f','g'])   // -> ['a','b','c','d','e','f','g']
 new Path('a', 'b.c', ['d[8].e.f','g'])  // -> ['a','b','c','d',8,'e','f','g']
 ```
-
+  
 ### Path.prototype.slice(begin, end)
 It works as [Array.prototype.slice](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/slice), with the only difference that the
 return value is a [Path][] object.
-
+  
 ### Path.prototype.lookup(obj)
 Takes an object or arry as parameter and returns the value of the
 object property at the deep path or undefined if no match can be found.
@@ -40,7 +40,7 @@ query(obj, ['a[1]','b'])    // -> obj.a[1].b -> 2
 query(obj, "a.x")           // -> undefined
 query(obj, "a.1.b")         // -> undefined, because obj.a is an Array
 ```
-
+  
 ### Path.prototype.toString()
 
 Retruns the string represtnatation of the path.
@@ -49,7 +49,7 @@ Retruns the string represtnatation of the path.
 String(Path('a','b','c'))       // -> "a.b.c"
 String(Path('a','b',1,'c'))     // -> "a.b[1].c"
 ```
-
+  
 # function equal(obj1, obj2)
 Compares the two objects and returns true if they are deeply equal.
 If obj1 has the symbol `deep.$equal`, `equal(obj1, obj2)` will return 
@@ -69,7 +69,7 @@ equal(1, 2)             // -> false
 equal("abc", "abc")     // -> true
 equal("abc", "def")     // -> false
 ``` 
-
+  
 # function copy(obj)
 Creates and returns a deep copy of the given object.  
   
@@ -83,7 +83,7 @@ var obj2 = copy(obj1);
 equal(obj1, obj2)           // -> true
 obj1 === obj2               // -> false
 ```
-
+  
 # class Change 
   
     var change = new Change(path, oldValue, newValue)  
@@ -103,7 +103,7 @@ If only `new` is defined, the change represents an `insert` operation.
 * `change.path` : the [Path][] that changes.
 * `change.old`  : the value befor change. If this is undefined, the change is an `insert` operation.
 * `change.old`  : the value after change. If this is undefined, the change is a `delete` operation.
-
+  
 ### Change.prototype.apply(obj)
 Changes the obj according to this change specification and returns the applied
 change or null in case of failure.  
@@ -124,7 +124,7 @@ var obj = {a:1, b:2, c:[3,4,5]};
 (new Change(['c',1],undefined,4)).apply(obj)    // results in obj.c.splice(1,0,4)
 (new Change(['c','1'],4,40)).apply(obj)         // fails because '1' means object key, not array index
 ```
-
+  
 ### Change.prototype.SubChange(path)
 Generates a new equivalent change object that applies to a subpath.  
 For example: `change` applied to `obj` produces the same resuts as `change.SubChange("a.b")`
@@ -136,19 +136,19 @@ var obj = {a: {b: { c: 1 }}};
 var change = new Change('a.b.c', 1, 10);
 var subChange = change.SubChange('a.b');    // -> new Change('c', 1, 10)
 ```
-
+  
 # function diff(oldObj, newObj)
 Compares oldObj and newObj and returns the array of [Change][] objects that need to be
 applied to oldObj to make it deeply equal to newObj.  
   
 If oldObj has the symbol `deep.$diff`, `diff()` will return `oldObj[deep.$diff](newObj)`.
-
+  
 # function assign(dest, orig)
 Applies to `dest` the minimum number of changes required to make it deeply equal `orig`.  
 After running this function successfully: `equal(dest,orig)` will return true.  
   
 Returns the array of the applied [Change][] objects.
-
+  
 [Path]: #class-path  
 [Change]: #class-change  
 [equal]: #function-equalobj1-obj2  
@@ -156,12 +156,10 @@ Returns the array of the applied [Change][] objects.
 [diff]: #function-diffoldobj-newobj  
 [assign]: #function-assigndest-orig  
   
-[olojs.observable]: ./docs/observable.md  
-[ObservableObject]: ./docs/observable.md#class-observableobject  
-[ObservableArray]: ./docs/observable.md#class-observablearray  
-[Observable]: ./docs/observable.md#function-observableobj  
-[Subscription]: ./docs/observable.md#class-subscription  
+[olojs.observable]: ./olojs.observable
+[ObservableObject]: ./olojs.observable#class-observableobject  
+[ObservableArray]: ./olojs.observable#class-observablearray  
+[Observable]: ./olojs.observable#function-observableobj  
+[Subscription]: ./olojs.observable#class-subscription  
   
-[olojs.remote]: ./docs/remote.md  
-[Hub]: ./docs/remote.md#class-hub  
-
+  
