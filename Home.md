@@ -8,9 +8,10 @@ The olojs library includes the following modules:
 
 * [olojs.deep][deep]
 * [olojs.observable][observable]
-* olojs.client
+* [olojs.remote][remote]
 
 
 [deep]: ./olojs.deep
 [observable]: ./olojs.observable
+[remote]: ./olojs.remote
 
