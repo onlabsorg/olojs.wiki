@@ -13,3 +13,5 @@
 * [olojs.observable.ObservableArray](./olojs.observable#class-observablearray)
 * [olojs.observable.Observable](./olojs.observable#function-observableobj)  
 * [olojs.observable.Subscription](./olojs.observable#class-subscription)
+* [olojs.remote](./olojs.remote)
+* [olojs.remote.Hub](./olojs.remote#class-hub)
