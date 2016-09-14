@@ -19,10 +19,13 @@ path/to/olojs$ mocha test/index.js
 
 In the browser:   
 ```
-1) start an http server with root in the olojs folder
-   e.g.:   pah/to/olojs$ python -m http.server 8010
+1) start an http server with root in the olojs folder, e.g.:  
+  
+        pah/to/olojs$ python -m http.server 8010
 
-2) load the test script in the bowser: localhost:8010/test/browser/index.html
+2) load the test script in the bowser:  
+
+        localhost:8010/test/browser/index.html
 ```
 
 For an interactive test:
