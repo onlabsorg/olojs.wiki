@@ -38,8 +38,10 @@ This method publishes your [ObservableObject][] on the hub, meaning that remote 
 can `subscribe` to it and get a realtime synchronized copy.
 The method accepts two parameters:
 * path: a [Path][] object that represents the vrtual path where the observable object is mounted
-* observableObject: the [ObservableObject][] to be shared
+* observableObject: the [ObservableObject][] to be shared  
+  
 It returns a promise that resolves when the publication is complete.
+  
 Example (using coroutines):
 ```js
 co(function * () {
@@ -55,8 +57,10 @@ co(function * () {
   
 ### Hub.prototype.subscribe(path)
 This method subscribes to an [ObservableObject][] published on the hub by a remote user.
+  
 The method requires the path of the object as parameter and returns a promise that
 resolves a real-time syncronized copy of the original observable object.
+  
 Example (using coroutines):
 ```js
 co(function * () {
